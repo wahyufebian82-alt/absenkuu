@@ -1,0 +1,6 @@
+{
+  "name": "AbsenKu",
+  "description": "Aplikasi absensi siswa real-time berbasis RFID/NFC dan QR Code dengan rekap harian, mingguan, bulanan, deteksi keterlambatan, manajemen hari libur, sinkronisasi server PC/Cloud, dan kirim rekap WhatsApp ke wali kelas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

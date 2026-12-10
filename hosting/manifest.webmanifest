@@ -1,0 +1,18 @@
+{
+  "name": "AbsenKu Server PC",
+  "short_name": "AbsenKu PC",
+  "description": "Aplikasi Kontrol Server Absensi RFID, QR & Rekap Cloud AbsenKu di PC",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f9f7",
+  "theme_color": "#006d5b",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

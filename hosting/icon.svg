@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#f4f6f8"/>
+  <g fill="#143759">
+    <polygon points="256,50 264,72 287,72 269,85 276,107 256,94 236,107 243,85 225,72 248,72"/>
+    <rect x="253" y="108" width="6" height="16" rx="3"/>
+    <path d="M256 120 c-28 16 -40 38 -36 58 h72 c4 -20 -8 -42 -36 -58 z"/>
+    <rect x="204" y="178" width="104" height="11" rx="5"/>
+    <path d="M214 189 h84 v38 h-26 v-16 c0 -10 -7 -16 -16 -16 s-16 6 -16 16 v16 h-26 z"/>
+  </g>
+  <g fill="none" stroke="#143759" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 214 l134 28 v112 c-44 -18 -90 -24 -134 -22 z"/>
+    <path d="M404 214 l-134 28 v112 c44 -18 90 -24 134 -22 z"/>
+    <path d="M138 308 v-68 l38 22 l38 -16 v72"/>
+    <path d="M374 246 l-74 12 v26 l74 10 v28 l-74 10"/>
+    <path d="M96 348 c64 0 116 14 160 44 c44 -30 96 -44 160 -44"/>
+  </g>
+  <text x="256" y="438" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="44" font-weight="800" letter-spacing="2" fill="#143759">MTS AL AZIZ</text>
+  <text x="256" y="468" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#143759">PENDIDIKAN ISLAM</text>
+</svg>

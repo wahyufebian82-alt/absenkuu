@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "School schedule, late tolerance, and weekend holiday configuration.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "description": "School display name" },
+        "startHour": { "type": "integer", "description": "Class start hour (0-23)" },
+        "startMinute": { "type": "integer", "description": "Class start minute (0-59)" },
+        "lateToleranceMinutes": { "type": "integer", "description": "Grace period minutes after start time" },
+        "saturdayHoliday": { "type": "boolean", "description": "Whether Saturday is treated as a holiday" },
+        "sundayHoliday": { "type": "boolean", "description": "Whether Sunday is treated as a holiday" },
+        "faceIdEnabled": { "type": "boolean", "description": "Whether live Face ID verification is required during attendance" },
+        "faceMatchThreshold": { "type": "integer", "description": "Minimum Face ID similarity score percentage (30-95)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["schoolName", "startHour", "startMinute", "lateToleranceMinutes", "saturdayHoliday", "sundayHoliday", "createdAt", "updatedAt"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Class room and homeroom teacher (Wali Kelas) contact details.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Class name such as X IPA 1" },
+        "gradeLevel": { "type": "string", "description": "Grade level" },
+        "homeroomTeacher": { "type": "string", "description": "Wali Kelas name" },
+        "homeroomWhatsapp": { "type": "string", "description": "Wali Kelas WhatsApp number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "gradeLevel", "homeroomTeacher", "homeroomWhatsapp", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Registered student with RFID UID and QR Code identifier.",
+      "type": "object",
+      "properties": {
+        "nis": { "type": "string", "description": "Student ID number" },
+        "fullName": { "type": "string", "description": "Student full name" },
+        "classId": { "type": "string", "description": "Class document ID" },
+        "className": { "type": "string", "description": "Denormalized class name" },
+        "rfidUid": { "type": "string", "description": "RFID/NFC card hex UID" },
+        "qrCode": { "type": "string", "description": "Unique QR Code payload" },
+        "parentPhone": { "type": "string", "description": "Parent phone number" },
+        "faceTemplate": { "type": "string", "description": "Serialized 192-float normalized facial descriptor" },
+        "facePhotoBase64": { "type": "string", "description": "Compact Base64 JPEG student face thumbnail" },
+        "faceEnrolledAt": { "type": "string", "description": "Date/time when student face was enrolled" },
+        "active": { "type": "boolean", "description": "Whether student is active" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nis", "fullName", "classId", "className", "rfidUid", "qrCode", "parentPhone", "active", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance log for a student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "nis": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "dateKey": { "type": "string", "description": "YYYY-MM-DD" },
+        "status": { "type": "string", "enum": ["HADIR", "TERLAMBAT", "SAKIT", "IZIN", "ALFA"] },
+        "scanMethod": { "type": "string", "enum": ["RFID", "QR", "MANUAL"] },
+        "checkInTime": { "type": "string", "description": "HH:mm:ss or empty" },
+        "lateMinutes": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "nis", "classId", "className", "dateKey", "status", "scanMethod", "checkInTime", "lateMinutes", "notes", "createdAt", "updatedAt"]
+    },
+    "Holiday": {
+      "title": "Holiday",
+      "description": "Configured student holiday date.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string", "description": "YYYY-MM-DD" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["NASIONAL", "SEKOLAH", "KHUSUS"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "title", "category", "createdAt", "updatedAt"]
+    },
+    "DailyRecapSummary": {
+      "title": "DailyRecapSummary",
+      "description": "Aggregated daily attendance recap synced to Cloud Firestore.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string", "description": "YYYY-MM-DD" },
+        "totalStudents": { "type": "integer" },
+        "hadirCount": { "type": "integer" },
+        "terlambatCount": { "type": "integer" },
+        "sakitCount": { "type": "integer" },
+        "izinCount": { "type": "integer" },
+        "alfaCount": { "type": "integer" },
+        "totalLateMinutes": { "type": "integer" },
+        "holidayTitle": { "type": "string" },
+        "attendanceRate": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "totalStudents", "hadirCount", "terlambatCount", "sakitCount", "izinCount", "alfaCount", "totalLateMinutes", "holidayTitle", "attendanceRate", "createdAt", "updatedAt"]
+    },
+    "MonthlyRecapSummary": {
+      "title": "MonthlyRecapSummary",
+      "description": "Aggregated monthly attendance recap synced to Cloud Firestore.",
+      "type": "object",
+      "properties": {
+        "monthKey": { "type": "string", "description": "YYYY-MM" },
+        "effectiveDays": { "type": "integer" },
+        "totalStudents": { "type": "integer" },
+        "hadirCount": { "type": "integer" },
+        "terlambatCount": { "type": "integer" },
+        "sakitCount": { "type": "integer" },
+        "izinCount": { "type": "integer" },
+        "alfaCount": { "type": "integer" },
+        "totalLateMinutes": { "type": "integer" },
+        "attendanceRate": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["monthKey", "effectiveDays", "totalStudents", "hadirCount", "terlambatCount", "sakitCount", "izinCount", "alfaCount", "totalLateMinutes", "attendanceRate", "createdAt", "updatedAt"]
+    },
+    "AuthorizedTeacher": {
+      "title": "AuthorizedTeacher",
+      "description": "Google account of a teacher or co-admin authorized by the Server Owner to access or administer the attendance workspace.",
+      "type": "object",
+      "properties": {
+        "teacherEmail": { "type": "string", "description": "Lowercase Google email address of the teacher or admin" },
+        "teacherName": { "type": "string", "description": "Display name of the teacher or admin" },
+        "role": { "type": "string", "enum": ["GURU", "OPERATOR", "ADMIN"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherEmail", "teacherName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "TeacherWorkspaceLink": {
+      "title": "TeacherWorkspaceLink",
+      "description": "Direct lookup pointer mapping a teacher's Google email to the dedicated Server Google Account UID.",
+      "type": "object",
+      "properties": {
+        "teacherEmail": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "serverCode": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherEmail", "ownerUid", "ownerEmail", "schoolName", "serverCode", "active", "createdAt", "updatedAt"]
+    },
+    "ServerDirectoryEntry": {
+      "title": "ServerDirectoryEntry",
+      "description": "Lookup entry allowing authorized teachers to resolve a school server UID using a Server Code or QR Code.",
+      "type": "object",
+      "properties": {
+        "serverCode": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverCode", "ownerUid", "schoolName", "active", "createdAt", "updatedAt"]
+    },
+    "PcServerCloudConfig": {
+      "title": "PcServerCloudConfig",
+      "description": "Persistent PC Desktop Server pairing configuration synced across admin devices until explicitly disconnected.",
+      "type": "object",
+      "properties": {
+        "endpointUrl": { "type": "string", "description": "PC server HTTP/HTTPS endpoint URL" },
+        "apiKey": { "type": "string", "description": "Optional PC server API key/token" },
+        "serverName": { "type": "string", "description": "Display name or host of the paired PC" },
+        "enabled": { "type": "boolean" },
+        "connectedByEmail": { "type": "string" },
+        "connectedAt": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["endpointUrl", "apiKey", "serverName", "enabled", "connectedByEmail", "connectedAt", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "Per-school configuration documents"
+    },
+    "/users/{userId}/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolClass" },
+      "description": "Classes and homeroom teachers"
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student roster with RFID UID and QR Code"
+    },
+    "/users/{userId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Real-time daily attendance records"
+    },
+    "/users/{userId}/holidays/{holidayId}": {
+      "schema": { "$ref": "#/entities/Holiday" },
+      "description": "School and national holidays"
+    },
+    "/users/{userId}/daily_recaps/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyRecapSummary" },
+      "description": "Cloud-synced daily attendance recaps"
+    },
+    "/users/{userId}/monthly_recaps/{monthKey}": {
+      "schema": { "$ref": "#/entities/MonthlyRecapSummary" },
+      "description": "Cloud-synced monthly attendance recaps"
+    },
+    "/users/{userId}/authorized_teachers/{teacherEmail}": {
+      "schema": { "$ref": "#/entities/AuthorizedTeacher" },
+      "description": "Teachers permitted to access the dedicated server's attendance workspace"
+    },
+    "/users/{userId}/pc_config/{configId}": {
+      "schema": { "$ref": "#/entities/PcServerCloudConfig" },
+      "description": "Persistent PC server pairing configuration"
+    },
+    "/teacher_links/{teacherEmail}": {
+      "schema": { "$ref": "#/entities/TeacherWorkspaceLink" },
+      "description": "Auto-discovery link mapping a teacher email to its host server UID"
+    },
+    "/server_directory/{serverCode}": {
+      "schema": { "$ref": "#/entities/ServerDirectoryEntry" },
+      "description": "Server Code directory for manual/QR server pairing"
+    }
+  }
+}

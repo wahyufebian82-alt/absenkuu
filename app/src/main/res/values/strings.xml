@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">AbsenKu</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="nav_dashboard">Beranda</string>
+    <string name="nav_scanner">Scan</string>
+    <string name="nav_recap">Rekap</string>
+    <string name="nav_directory">Data</string>
+    <string name="nav_settings">Pengaturan</string>
+</resources>

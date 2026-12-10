@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- USB Serial / UART RFID Readers (CH340/CH341, CP210x, FTDI, Prolific PL2303) -->
+    <usb-device vendor-id="6790" />
+    <usb-device vendor-id="4292" />
+    <usb-device vendor-id="1027" />
+    <usb-device vendor-id="1659" />
+    <!-- ACR122U / ACS CCID & Common 13.56MHz / 125kHz USB RFID Readers -->
+    <usb-device vendor-id="1839" />
+    <usb-device vendor-id="65535" />
+    <usb-device vendor-id="1155" />
+    <usb-device vendor-id="1240" />
+    <!-- Common 2D USB QR Code Readers (HC-P10 / CashCow / SuperLead / Honeywell / Zebra / Newland / GD32) -->
+    <usb-device vendor-id="11734" />
+    <usb-device vendor-id="10473" />
+    <usb-device vendor-id="1317" />
+    <usb-device vendor-id="10205" />
+    <usb-device vendor-id="3118" />
+    <usb-device vendor-id="1504" />
+    <usb-device vendor-id="7851" />
+    <!-- CDC-ACM Serial (Class 2/10), USB HID Readers (Class 3), CCID (Class 11), Vendor-Specific (Class 255) -->
+    <usb-device class="2" />
+    <usb-device class="10" />
+    <usb-device class="3" />
+    <usb-device class="11" />
+    <usb-device class="255" />
+</resources>
